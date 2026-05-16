@@ -1,0 +1,277 @@
+/* ============================================
+   HOME PAGE — Hero Styles
+   ============================================ */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+/* --- Hero Text Side --- */
+.hero-text {
+  z-index: 2;
+}
+
+.hero-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 20px;
+  background: rgba(20, 184, 166, 0.08);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--accent-primary-light);
+  margin-bottom: var(--space-lg);
+  font-weight: 500;
+}
+
+.hero-greeting .status-dot {
+  margin-right: 4px;
+}
+
+.hero-name {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 900;
+  margin-bottom: var(--space-md);
+  line-height: 1.1;
+}
+
+.hero-name .highlight {
+  display: block;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  font-weight: 400;
+}
+
+.hero-title .typing-text {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: var(--space-2xl);
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-stats {
+  display: flex;
+  gap: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-color);
+}
+
+.hero-stat h3 {
+  font-size: 2rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-stat p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* --- Hero Image Side --- */
+.hero-image-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image-container {
+  position: relative;
+  width: 380px;
+  height: 380px;
+}
+
+.hero-image-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  overflow: hidden;
+  border: 3px solid rgba(20, 184, 166, 0.2);
+  box-shadow: 
+    0 0 40px rgba(20, 184, 166, 0.1),
+    0 0 80px rgba(20, 184, 166, 0.05);
+  animation: morphBlob 8s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes morphBlob {
+  0%, 100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  25% {
+    border-radius: 58% 42% 52% 48% / 46% 62% 38% 54%;
+  }
+  50% {
+    border-radius: 50% 50% 34% 66% / 56% 36% 64% 44%;
+  }
+  75% {
+    border-radius: 42% 58% 64% 36% / 48% 56% 44% 52%;
+  }
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Decorative orbit ring behind image */
+.hero-orbit {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* Floating tech badges around profile */
+.hero-float-badge {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  z-index: 3;
+  box-shadow: var(--shadow-md);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-float-badge:nth-child(1) {
+  top: 10%;
+  right: -10%;
+  animation-delay: 0s;
+}
+
+.hero-float-badge:nth-child(2) {
+  bottom: 15%;
+  left: -15%;
+  animation-delay: 2s;
+}
+
+.hero-float-badge:nth-child(3) {
+  bottom: 5%;
+  right: -5%;
+  animation-delay: 4s;
+}
+
+.hero-float-badge .badge-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.badge-icon.python { background: rgba(55, 118, 171, 0.15); color: #3776AB; }
+.badge-icon.java { background: rgba(237, 28, 36, 0.1); color: #ED1C24; }
+.badge-icon.cpp { background: rgba(0, 89, 156, 0.15); color: #659AD2; }
+
+/* ============================================
+   RESPONSIVE — Hero
+   ============================================ */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text {
+    order: 2;
+  }
+
+  .hero-image-wrapper {
+    order: 1;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .hero-image-container {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero-orbit {
+    width: 370px;
+    height: 370px;
+  }
+
+  .hero-float-badge:nth-child(1) { right: 5%; }
+  .hero-float-badge:nth-child(2) { left: 0; }
+}
+
+@media (max-width: 480px) {
+  .hero-image-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero-stats {
+    gap: var(--space-lg);
+  }
+
+  .hero-float-badge {
+    display: none;
+  }
+}

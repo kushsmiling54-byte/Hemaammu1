@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Hemalatha G S — Get in touch via email, phone, or the contact form.">
+  <title>Contact | Hemalatha G S</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="nav-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Hema<span>latha</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="education.html">Education</a>
+        <a href="contact.html" class="nav-cta active">Contact</a>
+      </div>
+      <div class="nav-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-content">
+    <section class="contact-hero section">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">Let's Connect</span>
+          <h2>Get In <span class="gradient-text">Touch</span></h2>
+          <p>Have a question or want to work together? Feel free to reach out!</p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left: Contact Info -->
+          <div class="contact-info reveal-left">
+            <h3>Let's talk about everything!</h3>
+            <p>
+              I'm always open to discussing new opportunities, projects, or just having a friendly chat about technology.
+              Don't hesitate to reach out!
+            </p>
+
+            <div class="contact-cards">
+              <a href="mailto:hemalathags02@gmail.com" class="contact-card">
+                <div class="contact-icon email">
+                  <i data-lucide="mail" style="width:24px;height:24px;"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Email Me</h4>
+                  <p>hemalathags02@gmail.com</p>
+                </div>
+              </a>
+
+              <a href="tel:+917483926756" class="contact-card">
+                <div class="contact-icon phone">
+                  <i data-lucide="phone" style="width:24px;height:24px;"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Call Me</h4>
+                  <p>+91 7483926756</p>
+                </div>
+              </a>
+
+              <div class="contact-card">
+                <div class="contact-icon location">
+                  <i data-lucide="map-pin" style="width:24px;height:24px;"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Location</h4>
+                  <p>Gunnagare, Kunigal, Tumkur - 572107</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resume Download -->
+            <div class="resume-download-card reveal">
+              <h4>📄 Download My Resume</h4>
+              <p>Get a copy of my detailed resume for more information about my skills and experience.</p>
+              <a href="assets/Hemalatha_Resume.docx" download class="btn btn-primary btn-ripple">
+                <i data-lucide="download" style="width:18px;height:18px;"></i>
+                Download Resume
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <div class="contact-form-wrapper reveal-right">
+            <h3>Send a Message</h3>
+            <p>Fill out the form below and I'll get back to you as soon as possible.</p>
+
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Your Name *</label>
+                  <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Your Email *</label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Project Inquiry">
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Hello Hemalatha, I'd like to discuss..." required></textarea>
+              </div>
+
+              <div class="form-message" id="form-message"></div>
+
+              <div class="form-submit">
+                <p>* Required fields</p>
+                <button type="submit" class="btn btn-primary btn-ripple">
+                  <i data-lucide="send" style="width:18px;height:18px;"></i>
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Hema<span>latha</span></a>
+          <p>Aspiring software developer passionate about creating innovative solutions through technology.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="education.html">Education</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <a href="mailto:hemalathags02@gmail.com">hemalathags02@gmail.com</a>
+          <a href="tel:+917483926756">+91 7483926756</a>
+          <a href="#">Kunigal, Tumkur</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hemalatha G S. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="mailto:hemalathags02@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          <a href="tel:+917483926756" aria-label="Phone"><i data-lucide="phone"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Education and Certifications of Hemalatha G S — BCA, PUC, SSLC timeline and certificate viewer.">
+  <title>Education | Hemalatha G S Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .page-hero { padding-top: 140px; padding-bottom: 4rem; position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 30%, rgba(139,92,246,0.15) 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(251,191,36,0.1) 0%, transparent 50%); pointer-events: none; }
+
+    /* TIMELINE */
+    .timeline-section { padding: 4rem 0; position: relative; z-index: 2; }
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, transparent, rgba(139,92,246,0.5) 10%, rgba(139,92,246,0.5) 90%, transparent); transform: translateX(-50%); }
+    .timeline-item { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; margin-bottom: 3rem; }
+    .timeline-item:nth-child(even) .timeline-content { grid-column: 3; }
+    .timeline-item:nth-child(even) .timeline-spacer { grid-column: 1; grid-row: 1; }
+    .timeline-item:nth-child(odd) .timeline-content { grid-column: 1; text-align: right; }
+    .timeline-item:nth-child(odd) .timeline-spacer { grid-column: 3; }
+
+    .timeline-dot-col { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; }
+    .timeline-dot { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; border: 3px solid var(--color-bg); position: relative; z-index: 2; flex-shrink: 0; box-shadow: 0 0 20px rgba(139,92,246,0.4); }
+    .dot-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .dot-pink   { background: linear-gradient(135deg, #ec4899, #be185d); }
+    .dot-gold   { background: linear-gradient(135deg, #fbbf24, #d97706); }
+
+    .timeline-content { padding: 1.5rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); backdrop-filter: blur(12px); transition: var(--transition-smooth); }
+    .timeline-content:hover { border-color: var(--color-border-glow); box-shadow: var(--glow-card); transform: scale(1.02); }
+    .timeline-year { display: inline-block; padding: 0.25rem 0.8rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+    .timeline-degree { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .timeline-school { font-size: 0.88rem; color: var(--color-text-secondary); margin-bottom: 0.5rem; }
+    .timeline-desc { font-size: 0.83rem; color: var(--color-text-muted); line-height: 1.7; }
+    .timeline-grade { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-size: 0.82rem; font-weight: 600; color: var(--color-mint); }
+
+    /* CERTIFICATIONS */
+    .cert-section { padding: 4rem 0 6rem; position: relative; z-index: 2; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .cert-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; backdrop-filter: blur(12px); transition: var(--transition-smooth); cursor: pointer; }
+    .cert-card:hover { border-color: var(--color-border-glow); transform: translateY(-5px); box-shadow: var(--glow-card); }
+    .cert-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+    .cert-thumb-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); opacity: 0; transition: var(--transition-smooth); color: #fff; font-size: 0.9rem; font-weight: 600; gap: 0.4rem; }
+    .cert-card:hover .cert-thumb-overlay { opacity: 1; }
+    .cert-body { padding: 1.25rem; }
+    .cert-issuer { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-primary-light); margin-bottom: 0.4rem; }
+    .cert-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .cert-date { font-size: 0.8rem; color: var(--color-text-muted); }
+    .cert-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .cert-btn { padding: 0.45rem 1rem; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; transition: var(--transition-smooth); flex: 1; text-align: center; }
+
+    .cert-placeholder { opacity: 0.5; cursor: default; }
+    .cert-placeholder:hover { transform: none; box-shadow: none; border-color: var(--color-border); }
+    .cert-placeholder .cert-thumb-overlay { display: none; }
+    .placeholder-banner { text-align: center; padding: 0.4rem; background: rgba(251,191,36,0.08); border-top: 1px solid rgba(251,191,36,0.15); font-size: 0.78rem; color: var(--color-accent); font-weight: 600; }
+
+    /* MODAL */
+    .cert-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: none; align-items: center; justify-content: center; padding: 2rem; }
+    .cert-modal.open { display: flex; }
+    .cert-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); }
+    .cert-modal-box { position: relative; z-index: 1; background: var(--color-bg-2); border: 1px solid var(--color-border-glow); border-radius: var(--radius-xl); padding: 2rem; max-width: 640px; width: 100%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 80px rgba(0,0,0,0.5); animation: scaleIn 0.3s ease both; }
+    .cert-modal-close { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition-fast); }
+    .cert-modal-close:hover { background: rgba(236,72,153,0.2); border-color: var(--color-secondary); color: #fff; }
+    .cert-modal-img { width: 100%; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--color-border); }
+    .cert-modal-placeholder { width: 100%; height: 280px; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-bg-card); border: 2px dashed var(--color-border); margin-bottom: 1.5rem; color: var(--color-text-muted); gap: 1rem; }
+    .cert-modal-placeholder span { font-size: 4rem; }
+    .cert-modal-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .cert-modal-meta { font-size: 0.88rem; color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+    .cert-modal-actions { display: flex; gap: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .timeline::before { left: 28px; }
+      .timeline-item { grid-template-columns: 56px 1fr; }
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content { grid-column: 2; text-align: left; }
+      .timeline-item:nth-child(odd) .timeline-spacer,
+      .timeline-item:nth-child(even) .timeline-spacer { display: none; }
+      .timeline-dot-col { grid-column: 1; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="noise-overlay"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Hema<span>latha</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="education.html" class="active">Education</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="section-badge anim-fade-up">Academic Journey</span>
+      <h1 class="section-title anim-fade-up anim-delay-100">Education &amp; <span class="highlight">Certifications</span></h1>
+      <p class="section-subtitle anim-fade-up anim-delay-200" style="margin-left:0;">My academic background and professional certifications that shaped my technical foundation.</p>
+      <div class="divider" style="margin:1.5rem 0 0;"></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Timeline</span>
+        <h2 class="section-title">Academic <span class="highlight">Journey</span></h2>
+      </div>
+
+      <div class="timeline">
+        <!-- BCA -->
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <span class="timeline-year tag-purple">2024 – Present</span>
+            <div class="timeline-degree">Bachelor of Computer Applications (BCA)</div>
+            <div class="timeline-school">🏫 Tumkur University, Karnataka</div>
+            <div class="timeline-desc">Currently pursuing BCA with focus on programming fundamentals, data structures, and software development. Building expertise in multiple programming languages.</div>
+            <div class="timeline-grade">🎓 Currently Pursuing</div>
+          </div>
+          <div class="timeline-dot-col">
+            <div class="timeline-dot dot-purple">🎓</div>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <!-- PUC -->
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-dot-col">
+            <div class="timeline-dot dot-pink">📚</div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year tag-pink">2022 – 2024</span>
+            <div class="timeline-degree">Pre-University Course (PUC) — Science Stream</div>
+            <div class="timeline-school">🏫 Karnataka State Board</div>
+            <div class="timeline-desc">Completed PUC with Science stream, developing strong foundations in mathematics and logical thinking that paved the way for computer science studies.</div>
+            <div class="timeline-grade">✅ Completed</div>
+          </div>
+        </div>
+
+        <!-- SSLC -->
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-content">
+            <span class="timeline-year tag-gold">2021 – 2022</span>
+            <div class="timeline-degree">Secondary School Leaving Certificate (SSLC)</div>
+            <div class="timeline-school">🏫 Karnataka State Board</div>
+            <div class="timeline-desc">Successfully completed SSLC examinations with dedication, laying the groundwork for higher education in science and technology.</div>
+            <div class="timeline-grade">✅ Completed</div>
+          </div>
+          <div class="timeline-dot-col">
+            <div class="timeline-dot dot-gold">🏆</div>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="cert-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Achievements</span>
+        <h2 class="section-title">My <span class="highlight">Certifications</span></h2>
+        <p class="section-subtitle">Click on any certificate to view or download it.</p>
+      </div>
+
+      <div class="cert-grid">
+        <!-- Cert 1 — Placeholder -->
+        <div class="cert-card cert-placeholder reveal">
+          <div class="cert-thumb" style="background: linear-gradient(135deg,rgba(139,92,246,0.2),rgba(109,40,217,0.25));">
+            <span>📜</span>
+            <div class="cert-thumb-overlay">👁 View Certificate</div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Certification Body</div>
+            <div class="cert-name">Certificate Name — Coming Soon</div>
+            <div class="cert-date">📅 Date to be added</div>
+            <div class="cert-actions">
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">View</span>
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">Download</span>
+            </div>
+          </div>
+          <div class="placeholder-banner">🔜 Certificate will be added soon</div>
+        </div>
+
+        <!-- Cert 2 — Placeholder -->
+        <div class="cert-card cert-placeholder reveal delay-1">
+          <div class="cert-thumb" style="background: linear-gradient(135deg,rgba(236,72,153,0.2),rgba(190,24,93,0.25));">
+            <span>🏅</span>
+            <div class="cert-thumb-overlay">👁 View Certificate</div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Certification Body</div>
+            <div class="cert-name">Certificate Name — Coming Soon</div>
+            <div class="cert-date">📅 Date to be added</div>
+            <div class="cert-actions">
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">View</span>
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">Download</span>
+            </div>
+          </div>
+          <div class="placeholder-banner">🔜 Certificate will be added soon</div>
+        </div>
+
+        <!-- Cert 3 — Placeholder -->
+        <div class="cert-card cert-placeholder reveal delay-2">
+          <div class="cert-thumb" style="background: linear-gradient(135deg,rgba(251,191,36,0.2),rgba(245,158,11,0.25));">
+            <span>🌟</span>
+            <div class="cert-thumb-overlay">👁 View Certificate</div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">Certification Body</div>
+            <div class="cert-name">Certificate Name — Coming Soon</div>
+            <div class="cert-date">📅 Date to be added</div>
+            <div class="cert-actions">
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">View</span>
+              <span class="cert-btn btn btn-secondary" style="opacity:0.5;cursor:default;">Download</span>
+            </div>
+          </div>
+          <div class="placeholder-banner">🔜 Certificate will be added soon</div>
+        </div>
+      </div>
+
+      <!-- Add Cert Note -->
+      <div style="text-align:center; margin-top:3rem; padding:2rem; background:var(--color-bg-card); border:1px dashed var(--color-border); border-radius:var(--radius-xl); max-width:600px; margin-left:auto; margin-right:auto;" class="reveal">
+        <div style="font-size:3rem; margin-bottom:1rem;">📂</div>
+        <h3 style="font-family:var(--font-heading); font-size:1.2rem; margin-bottom:0.5rem;">Adding Your Certificates</h3>
+        <p style="color:var(--color-text-secondary); font-size:0.88rem; line-height:1.7;">Place your certificate image files (PNG/JPG) or PDFs in the <code style="color:var(--color-primary-light); background:rgba(139,92,246,0.1); padding:0.15rem 0.4rem; border-radius:4px;">portfolio/assets/certs/</code> folder and update the education page to link them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERT MODAL -->
+  <div class="cert-modal" id="cert-modal">
+    <div class="cert-modal-backdrop" id="cert-modal-backdrop"></div>
+    <div class="cert-modal-box">
+      <button class="cert-modal-close" id="cert-modal-close">✕</button>
+      <div id="cert-modal-content">
+        <div class="cert-modal-placeholder">
+          <span>📜</span>
+          <p>Certificate preview will appear here</p>
+        </div>
+        <div class="cert-modal-title" id="cert-modal-title">Certificate Name</div>
+        <div class="cert-modal-meta" id="cert-modal-meta">Issued by — Date</div>
+        <div class="cert-modal-actions" id="cert-modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Hema<span>latha</span></a>
+          <p>Aspiring software developer passionate about creating innovative solutions through technology.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a><a href="about.html">About</a>
+          <a href="projects.html">Projects</a><a href="education.html">Education</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <a href="mailto:hemalathags02@gmail.com">hemalathags02@gmail.com</a>
+          <a href="tel:+917483926756">+91 7483926756</a>
+          <a href="#">Kunigal, Tumkur</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hemalatha G S. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="mailto:hemalathags02@gmail.com" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Cert modal
+    document.querySelectorAll('.cert-card:not(.cert-placeholder)').forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('cert-modal').classList.add('open');
+      });
+    });
+    document.getElementById('cert-modal-close').addEventListener('click', () => {
+      document.getElementById('cert-modal').classList.remove('open');
+    });
+    document.getElementById('cert-modal-backdrop').addEventListener('click', () => {
+      document.getElementById('cert-modal').classList.remove('open');
+    });
+  </script>
+</body>
+</html>
